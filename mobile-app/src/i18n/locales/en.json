@@ -1,0 +1,25 @@
+{
+  "welcome": "Welcome to BizTrack",
+  "login": "Login",
+  "loggingIn": "Logging in...",
+  "email": "Email",
+  "password": "Password",
+  "dashboard": "Dashboard",
+  "products": "Products",
+  "sales": "Sales",
+  "reports": "Reports",
+  "settings": "Settings",
+  "ok": "OK",
+  "error": {
+    "emailRequired": "Email is required",
+    "passwordRequired": "Password is required",
+    "invalidEmail": "Invalid email",
+    "loginFailed": "Login failed",
+    "loginError": "Login Error",
+    "networkError": "Connection error. Check your internet connection and that the server is running.",
+    "invalidCredentials": "Invalid email or password",
+    "serverNotFound": "Server not found. Check the API URL.",
+    "serverError": "Server error",
+    "noResponse": "No response from server. Check that the backend is running."
+  }
+}

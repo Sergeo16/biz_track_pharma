@@ -1,0 +1,25 @@
+{
+  "welcome": "欢迎使用 BizTrack",
+  "login": "登录",
+  "loggingIn": "正在登录...",
+  "email": "电子邮件",
+  "password": "密码",
+  "dashboard": "仪表板",
+  "products": "产品",
+  "sales": "销售",
+  "reports": "报告",
+  "settings": "设置",
+  "ok": "确定",
+  "error": {
+    "emailRequired": "需要电子邮件",
+    "passwordRequired": "需要密码",
+    "invalidEmail": "无效的电子邮件",
+    "loginFailed": "登录失败",
+    "loginError": "登录错误",
+    "networkError": "连接错误。请检查您的互联网连接和服务器是否正在运行。",
+    "invalidCredentials": "电子邮件或密码无效",
+    "serverNotFound": "找不到服务器。请检查API URL。",
+    "serverError": "服务器错误",
+    "noResponse": "服务器无响应。请检查后端是否正在运行。"
+  }
+}
