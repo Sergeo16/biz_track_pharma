@@ -21,12 +21,27 @@ export class SalesController {
   @Get()
   @ApiOperation({ summary: 'Get all sales' })
   findAll(@CurrentUser() user: any, @Query() filters: any) {
+    // SUPER_ADMIN n'a pas de companyId, retourner un tableau vide
+    if (!user.companyId) {
+      return [];
+    }
     return this.salesService.findAll(user.companyId, filters);
   }
 
   @Get('dashboard')
   @ApiOperation({ summary: 'Get sales dashboard stats' })
   getDashboardStats(@CurrentUser() user: any, @Query('period') period?: 'day' | 'week' | 'month') {
+    // SUPER_ADMIN n'a pas de companyId, retourner des stats vides
+    if (!user.companyId) {
+      return {
+        period: period || 'day',
+        totalSales: 0,
+        totalRevenue: 0,
+        averageSale: 0,
+        startDate: new Date(),
+        endDate: new Date(),
+      };
+    }
     return this.salesService.getDashboardStats(user.companyId, period || 'day');
   }
 

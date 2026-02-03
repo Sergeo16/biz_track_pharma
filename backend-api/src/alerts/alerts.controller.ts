@@ -21,6 +21,10 @@ export class AlertsController {
   @Get()
   @ApiOperation({ summary: 'Get all alerts' })
   findAll(@CurrentUser() user: any, @Query() filters: any) {
+    // SUPER_ADMIN n'a pas de companyId, retourner un tableau vide
+    if (!user.companyId) {
+      return [];
+    }
     return this.alertsService.findAll(user.companyId, filters);
   }
 
@@ -39,6 +43,10 @@ export class AlertsController {
   @Patch('read-all')
   @ApiOperation({ summary: 'Mark all alerts as read' })
   markAllAsRead(@CurrentUser() user: any) {
+    // SUPER_ADMIN n'a pas de companyId, rien à faire
+    if (!user.companyId) {
+      return { count: 0 };
+    }
     return this.alertsService.markAllAsRead(user.companyId);
   }
 }

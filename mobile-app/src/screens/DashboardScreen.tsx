@@ -17,17 +17,26 @@ export default function DashboardScreen() {
   const { data: stats, isLoading, refetch } = useQuery({
     queryKey: ['dashboard-stats'],
     queryFn: async () => {
-      const [sales, products, alerts] = await Promise.all([
-        api.get('/sales/dashboard?period=day'),
-        api.get('/products'),
-        api.get('/alerts?read=false'),
-      ]);
+      try {
+        const [sales, products, alerts] = await Promise.all([
+          api.get('/sales/dashboard?period=day').catch(() => ({ data: { totalSales: 0, totalRevenue: 0 } })),
+          api.get('/products').catch(() => ({ data: [] })),
+          api.get('/alerts?read=false').catch(() => ({ data: [] })),
+        ]);
 
-      return {
-        sales: sales.data,
-        products: products.data,
-        alerts: alerts.data,
-      };
+        return {
+          sales: sales.data || { totalSales: 0, totalRevenue: 0 },
+          products: products.data || [],
+          alerts: alerts.data || [],
+        };
+      } catch (error) {
+        console.error('Error fetching dashboard stats:', error);
+        return {
+          sales: { totalSales: 0, totalRevenue: 0 },
+          products: [],
+          alerts: [],
+        };
+      }
     },
   });
 

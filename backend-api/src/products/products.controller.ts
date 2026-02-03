@@ -22,6 +22,10 @@ export class ProductsController {
   @Get()
   @ApiOperation({ summary: 'Get all products' })
   findAll(@CurrentUser() user: any, @Query() filters: any) {
+    // SUPER_ADMIN n'a pas de companyId, retourner un tableau vide
+    if (!user.companyId) {
+      return [];
+    }
     return this.productsService.findAll(user.companyId, filters);
   }
 
